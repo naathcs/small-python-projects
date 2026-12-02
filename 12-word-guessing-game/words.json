@@ -7,7 +7,7 @@
             "Paraguay",
             "Chile",
             "Mexico",
-            "Gatemala",
+            "Guatemala",
             "Canada",
             "Angola",
             "Guinea",
@@ -20,18 +20,23 @@
             "Finland",
             "Philippines",
             "Russia",
-            "Kyrgyztan",
+            "Kyrgyzstan",
             "Mongolia",
             "Indonesia",
             "Japan",
-            "Bahammas",
+            "Bahamas",
             "Scotland",
-            "Italy"
+            "Italy",
+            "China",
+            "New Zealand"
         ]
     },
     {
         "category": "Car Brands",
         "options":[
+            "Mercedes-Benz",
+            "Aston Martin",
+            "Rolls-Royce",
             "Minetti",
             "Marcopolo",
             "Bugatti",
@@ -40,7 +45,6 @@
             "Audi",
             "Porsche",
             "Volkswagen",
-            "Mercedes-Benz",
             "Ferrari",
             "Maserati",
             "Alfa Romeo",
@@ -48,15 +52,15 @@
             "Hyundai",
             "Nissan",
             "Mitsubishi",
-            "suzuki",
-            "Chevron",
+            "Suzuki",
+            "Ford",
             "Volvo",
             "McLaren",
-            "Aston Martin",
-            "Rolls-Royce",
             "Jaguar",
             "Cadillac",
-            "Chevrolet"
+            "Chevrolet",
+            "BYD",
+            "BMW"
         ]
     },
     {

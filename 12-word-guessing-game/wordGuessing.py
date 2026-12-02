@@ -3,6 +3,7 @@ import random
 import tkinter as tk
 
 from tkinter import ttk
+from pathlib import Path
 
 # callling function
 def main():
@@ -17,7 +18,7 @@ class Application(tk.Tk):
         super().__init__()
 
         self.title('Guessing Game')
-        self.geometry('600x600')
+        self.geometry('500x500')
 
         # #import JSON
         with open("12-word-guessing-game/words.json", mode="r", encoding="utf-8") as file: #Using relative path to find the file and open it.
@@ -31,7 +32,7 @@ class Application(tk.Tk):
         self.frames = {} # Dictionary for the screens
 
         # For Loop for the screens
-        for Page in (startPage, categoryPage, gamePage):
+        for Page in (startPage, categoryPage, gamePage, resultsPage):
             frame = Page(container, self)
             self.frames[Page] = frame
             frame.grid(row=0, column=0, sticky='nsew') # Make every screen is on the same position
@@ -59,6 +60,7 @@ class Application(tk.Tk):
                 self.show_frame(gamePage)
                 break
 
+
 # Starting Page
 class startPage(ttk.Frame):
     def __init__(self, parent, controller):
@@ -76,6 +78,7 @@ class startPage(ttk.Frame):
 
         self.closeButton = ttk.Button(self, text='Close Game', command=controller.destroy)
         self.closeButton.pack(fill='x', padx=15, pady=(15,2), anchor='n')
+
 
 # Category Page
 class categoryPage(ttk.Frame):
@@ -101,6 +104,7 @@ class categoryPage(ttk.Frame):
         self.cat4Button = ttk.Button(self, text='Back to Main', command=lambda: controller.show_frame(startPage))
         self.cat4Button.pack(fill='x', padx=15, pady=(2,15), anchor='n')
 
+
 # Game Page
 class gamePage(ttk.Frame):
     def __init__(self, parent, controller):
@@ -113,6 +117,7 @@ class gamePage(ttk.Frame):
         self.titleLabel = tk.Label(self, text="Let's Start!", font=('Helvetica', 20, 'bold'))
         self.titleLabel.pack(pady=20, fill='both')
 
+        # Chosen Category
         self.categoryLabel = tk.Label(self, text='', font=('Helvetica', 16, 'bold'))
         self.categoryLabel.pack(pady=10, fill='both')
 
@@ -127,13 +132,13 @@ class gamePage(ttk.Frame):
         self.letterEntry = ttk.Entry(self)
         self.letterEntry.pack(pady=10)
 
-        # Check letter button
-        self.enterLetter = ttk.Button(self, text='Enter Letter', command=self.check_letter)
-        self.enterLetter.pack(fill='x', padx=15, pady=(2))
-
         # Feedback
         self.feedbackLabel = tk.Label(self, text='')
         self.feedbackLabel.pack(pady=10)
+
+        # Check letter button
+        self.enterLetter = ttk.Button(self, text='Enter Letter', command=self.check_letters)
+        self.enterLetter.pack(fill='x', padx=15, pady=(2))
 
         # Exit button
         self.exitButton = ttk.Button(self, text='Exit Game', command=lambda: controller.show_frame(startPage))
@@ -146,34 +151,70 @@ class gamePage(ttk.Frame):
         # Select random word
         self.current_word = random.choice(words)
 
-        # Word length
+        # Check word length
         self.wordLength = len(self.current_word)
 
+        # Clean feedback line
+        self.feedbackLabel.config(text='')
+
         # Display lines
-        self.guessedLetters = ['_' for char in self.current_word]
         self.wordGuessing.config(text='_ ' * self.wordLength)
+        self.guessedLetters = ['_' for char in self.current_word] #This replaces the empty space for the character
 
-    # Check letter in game
-    def check_letter(self):
-        # Get letter
-        letter = self.letterEntry.get()
+    # def check_specials(self):
+        # Check the hifen and spaces and make sure they appear to the user
 
-        if letter in self.current_word:
 
-            self.charPosition = [i for i, char in enumerate(self.current_word) if char == letter]
-
-            for position in self.charPosition:
-                self.guessedLetters[position] = letter
-        
+    def check_letters(self):
+        try:
+            # Get letter
+            letter = self.letterEntry.get().strip()
+            if len(letter) == 1 and letter.isalpha(): # Check if it is the alphabet
+                if letter.casefold() in self.current_word.casefold():
+                    self.charPosition = [i for i, char in enumerate(self.current_word) if char == letter]
+                    for position in self.charPosition:
+                        self.guessedLetters[position] = letter
+                    self.feedbackLabel.config(text='You got it right')
+                else:
+                    self.feedbackLabel.config(text='Try again!')
+            elif len(letter) > 1:
+                self.feedbackLabel.config(text='Too many characters')
+            else:
+                self.feedbackLabel.config(text='No entry. Try again.')
+        except IndexError:
+            self.feedbackLabel.config(text='Something went wrong.\nPlease try again.')
+                    
         self.wordGuessing.config(text=' '.join(self.guessedLetters))
 
         # Reset input and feedback
         self.letterEntry.delete(0, tk.END)
 
 
+        if '_' not in self.guessedLetters:
+            self.controller.show_frame(resultsPage)
+
+
+
+
+
 
 # Results Page
+class resultsPage(ttk.Frame):
+    def __init__(self, parent, controller):
+        super().__init__(parent)
 
+        self.controller = controller
+
+        # Label
+        self.resultLabel = tk.Label(self, text='Congratulations!\nYou guessed the word right!', font=('Helvetica', 14))
+        self.resultLabel.pack(fill='both', padx=10, pady=10)
+
+        # Buttons
+        self.againButton = ttk.Button(self, text='Play Again', command=lambda: controller.show_frame(categoryPage))
+        self.againButton.pack(fill='x', padx=15, pady=(2))
+        
+        self.exitButton = ttk.Button(self, text='Exit Game', command=lambda: controller.show_frame(startPage))
+        self.exitButton.pack(fill='x', padx=15, pady=(2))
 
 # Run Application
 if __name__ == '__main__':
