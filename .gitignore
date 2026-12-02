@@ -1,9 +1,11 @@
 # Folders
 .venv/
+__pycache__/
 
 # Files
 *.mov
 readmetemplate
+*.pyc
 
 # Scripts
 
