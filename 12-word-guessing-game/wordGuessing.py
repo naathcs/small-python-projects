@@ -32,9 +32,9 @@ class Application(tk.Tk):
         self.frames = {} # Dictionary for the screens
 
         # For Loop for the screens
-        for Page in (startPage, categoryPage, gamePage, resultsPage):
-            frame = Page(container, self)
-            self.frames[Page] = frame
+        for currentPage in (startPage, categoryPage, gamePage, resultsPage):
+            frame = currentPage(container, self)
+            self.frames[currentPage] = frame
             frame.grid(row=0, column=0, sticky='nsew') # Make every screen is on the same position
 
         # Show Main Screen
