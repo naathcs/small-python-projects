@@ -175,6 +175,12 @@ class gamePage(ttk.Frame):
                     for position in self.charPosition:
                         self.guessedLetters[position] = letter
                     self.feedbackLabel.config(text='You got it right')
+                    # Check the capitalized letter
+                    if letter.capitalize() in self.current_word:
+                        self.charPosition = [i for i, char in enumerate(self.current_word) if char == letter.capitalize()]
+                        for position in self.charPosition:
+                            self.guessedLetters[position] = letter.capitalize()
+                        self.feedbackLabel.config(text='You got it right')
                 else:
                     self.feedbackLabel.config(text='Try again!')
             elif len(letter) > 1:
